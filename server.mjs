@@ -27,7 +27,7 @@ const server = createServer(async (req, res) => {
     if (!result || Date.now() - result.at > 10000) {
       const start = performance.now();
       try {
-        const probe = await fetch(`http://${DEFAULT_PREFS.lanHost}:${service.port}/`, { redirect: 'manual', signal: AbortSignal.timeout(4000) });
+        const probe = await fetch(`http://${DEFAULT_PREFS.lanHost}:${service.port}${service.path}`, { redirect: 'manual', signal: AbortSignal.timeout(4000) });
         result = { code: probe.status, seconds: (performance.now() - start) / 1000, at: Date.now() };
         await probe.body?.cancel();
       } catch { result = { code: 504, seconds: (performance.now() - start) / 1000, at: Date.now() }; }
@@ -39,9 +39,10 @@ const server = createServer(async (req, res) => {
     res.writeHead(200); res.end(); return;
   }
   if (url.pathname === '/favicon.ico') { res.writeHead(204); res.end(); return; }
-  if (!['/', '/index.html'].includes(url.pathname)) { res.writeHead(404); res.end('Not found'); return; }
+  if (!['/', '/index.html', '/guest'].includes(url.pathname)) { res.writeHead(404); res.end('Not found'); return; }
   try {
-    const body = await readFile(new URL('./dist/index.html', import.meta.url));
+    const file = url.pathname === '/guest' ? './dist/guest.html' : './dist/index.html';
+    const body = await readFile(new URL(file, import.meta.url));
     res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.end(req.method === 'HEAD' ? undefined : body);
   } catch { res.writeHead(500); res.end('Build first: node build.mjs'); }
 });

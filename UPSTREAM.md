@@ -1,4 +1,10 @@
-# Homepage 参考记录
+# 导航项目参考记录
+
+## Sun-Panel
+
+v4 的卡片双地址和分组整理参考 Sun-Panel 的卡片模型及管理组件。手机紧凑布局和独立访客首页参考其公开使用说明。 [卡片模型](https://github.com/hslr-s/sun-panel/blob/v1.3.0/src/typings/panel.d.ts#L6-L16) · [分组管理](https://github.com/hslr-s/sun-panel/blob/v1.3.0/src/components/apps/ItemGroupManage/index.vue) · [官方文档](https://doc.sun-panel.top/zh_cn/)
+
+## Homepage
 
 本次参考官方 [Homepage v2.8.0](https://github.com/gethomepage/homepage/tree/v2.8.0)，固定提交为 `08a0c1df566464bfdb327f3fd8f1f5a058d56640`。查阅日期：2026-11-13。
 

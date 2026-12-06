@@ -2,13 +2,16 @@
 // Never put passwords, API keys, tokens or URL credentials in this file.
 export default {
   enableHealth: false,
+  personalNetworks: ['127.0.0.1', '::1'],
+  excludedNetworks: [],
   groups: ['效率工具', '搜索服务', '影音娱乐', '系统工具'],
   prefs: {
     theme: 'dark',
     network: 'auto',
     lanHost: '192.0.2.10',
     wanHost: 'nas.example.com',
-    autoCheck: false
+    autoCheck: false,
+    mobileLayout: 'compact'
   },
   services: [
     { key: 'notes', name: '示例笔记', icon: 'chat', description: '替换为你自己的笔记服务', port: 8081, group: '效率工具', tags: ['示例', '笔记'], favorite: true },

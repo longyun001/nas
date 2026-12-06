@@ -1,7 +1,7 @@
 {
   "name": "nas-navigation",
-  "version": "3.0.0",
-  "description": "A self-hosted NAS navigation page with grouping, search and optional fixed-target HTTP checks",
+  "version": "4.0.0",
+  "description": "Self-hosted NAS navigation with personal and guest pages, per-network links and optional HTTP checks",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
