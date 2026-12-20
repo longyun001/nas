@@ -1,6 +1,10 @@
 # NAS Navigation · NAS 导航
 
-NAS Navigation v4 是自托管的服务导航。构建生成个人页和静态访客首页，可用已有 Nginx 或 Docker 部署。
+NAS Navigation v4.1 是自托管的服务导航。默认生成内网个人页和静态访客首页，可用已有 Nginx 或 Docker 部署。
+
+**v4.1 新增可选的 [HTTPS 登录与家庭服务页](docs/HTTPS.md)。** 原 HTTP 收藏地址可跳转到同端口 HTTPS 首页。访客只看到登录入口，登录后可打开你逐项选择的服务。应用自身的账号和权限仍然生效。现有 v4 用户可以继续使用原配置，远程入口默认关闭。
+
+可从 [GitHub Releases](https://github.com/longyun001/nas/releases) 下载源码包和 SHA-256 校验文件。解压后在包含 `package.json` 的目录运行下方命令，跳过克隆步骤。
 
 如果你从 v3 升级，可以先看新版用法、配置迁移和两个入口的验证步骤。 [v4 更新说明](docs/V4.md)
 
@@ -50,7 +54,7 @@ Copy-Item config.example.mjs config.local.mjs
 
 在 `config.local.mjs` 设置主机、可信局域网范围和服务，再运行 `node build.mjs`。服务卡片也可在个人页直接编辑。 [配置说明](docs/CONFIGURATION.md)
 
-构建会将主机及默认服务写入 HTML 和 Nginx 配置，所以 `config.local.mjs`、`dist/`、`deploy/` 和个人导出文件都不属于本仓库的公开发布内容。
+构建会将主机及默认服务写入 HTML 和 Nginx 配置，所以 `config.local.mjs`、`dist/`、`deploy/`、`runtime/` 和个人导出文件都不属于本仓库的公开发布内容。
 
 ## 部署
 
@@ -63,6 +67,8 @@ docker compose up -d --build
 默认只映射到本机 `http://127.0.0.1:8880/`。个人页需要配置 Nginx 收到的可信连接来源及内网主机名。Docker 镜像包含构建时的本地配置，应保存在自己的部署环境中。 [部署说明](docs/DEPLOYMENT.md)
 
 公开静态托管使用 `dist/guest.html`。个人页为 `dist/index.html`，应部署在受控的内网站点上。需要按来源分流或开启入口检测时，使用生成的 Nginx 配置。
+
+如需通过外网登录，先阅读 [HTTPS 配置、验收与回退](docs/HTTPS.md)。该模式需要自有域名、证书和本地设置的登录账号。两个 Compose 模板使用相同的宿主端口，部署时选择其中一个。
 
 ## 状态的含义
 
@@ -83,6 +89,8 @@ config.example.mjs       虚构示例配置
 config.mjs               本地配置加载及字段校验
 src/                     页面、样式、图标、交互与核心逻辑
 build.mjs                个人页、访客首页与 Nginx 配置生成
+remote/build.mjs         可选的 HTTPS 家庭服务页及登录配置生成
+compose.https.yaml       Nginx 与 Authelia 的组合部署模板
 server.mjs               仅监听回环地址的开发预览
 tests/                   核心行为、配置与构建测试
 docs/                    配置、部署和隐私说明
@@ -96,6 +104,6 @@ node --test tests/*.test.mjs
 node scripts/check-public.mjs
 ```
 
-测试覆盖旧配置迁移、双地址、分组整理、导入冲突、CSP 哈希、访客页面与固定检测配置。
+测试覆盖旧配置迁移、双地址、分组整理、导入冲突、CSP 哈希、访客页面、固定检测、远程服务选择和登录配置。请在使用虚构示例配置的干净副本中运行测试。
 
 发布与隐私边界见 [隐私说明](docs/PRIVACY.md)。上游代码和许可证链接见 [参考记录](UPSTREAM.md)。

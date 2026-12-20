@@ -1,0 +1,20 @@
+services:
+  gateway:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    entrypoint: ["nginx", "-c", "/etc/nav/nginx.conf", "-g", "daemon off;"]
+    ports:
+      - "127.0.0.1:8880:80"
+    volumes:
+      - ./runtime/nav:/etc/nav:ro
+      - ./runtime/tls:/etc/nav/tls:ro
+      - ./dist/index.html:/etc/nginx/nav-personal.html:ro
+      - ./dist/guest.html:/usr/share/nginx/html/index.html:ro
+      - ./deploy/nav-health-common.conf:/etc/nginx/nav-health-common.conf:ro
+  auth:
+    image: authelia/authelia:4.39.28
+    restart: unless-stopped
+    network_mode: "service:gateway"
+    entrypoint: ["authelia", "--config", "/config/configuration.yml"]
+    volumes:
+      - ./runtime/auth:/config

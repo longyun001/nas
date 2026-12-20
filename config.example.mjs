@@ -2,6 +2,7 @@
 // Never put passwords, API keys, tokens or URL credentials in this file.
 export default {
   enableHealth: false,
+  remoteKeys: [], // Opt in here, e.g. ['notes'], before running node remote/build.mjs.
   personalNetworks: ['127.0.0.1', '::1'],
   excludedNetworks: [],
   groups: ['效率工具', '搜索服务', '影音娱乐', '系统工具'],

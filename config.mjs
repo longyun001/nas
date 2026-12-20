@@ -64,7 +64,17 @@ export function validateConfig(input) {
     };
   });
   if (typeof input.enableHealth !== 'boolean') throw new Error('enableHealth must be a boolean');
+  const remoteKeys = input.remoteKeys ?? [];
+  if (!Array.isArray(remoteKeys) || new Set(remoteKeys).size !== remoteKeys.length) throw new Error('Expected a list of unique remote keys');
+  for (const key of remoteKeys) {
+    const app = services.find(entry => entry.key === key);
+    if (typeof key !== 'string' || !app || ['login', 'home'].includes(key) || key.endsWith('-')) throw new Error('Invalid or reserved remote key');
+    if (app.access === 'lan' || app.port === 8880 || app.path !== '/' || app.lanUrl || app.wanUrl) {
+      throw new Error('Remote services require a dedicated HTTP port, root path and no URL overrides');
+    }
+  }
   return {
+    remoteKeys: [...remoteKeys],
     enableHealth: input.enableHealth, personalNetworks, excludedNetworks, groups: [...input.groups], services,
     prefs: { theme: prefs.theme, network: prefs.network, lanHost: host(prefs.lanHost), wanHost: host(prefs.wanHost), autoCheck: prefs.autoCheck, mobileLayout }
   };

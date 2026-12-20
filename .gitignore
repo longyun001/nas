@@ -2,6 +2,7 @@
 config.local.mjs
 dist/
 deploy/
+runtime/
 node_modules/
 .env
 .env.*
