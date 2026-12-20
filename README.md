@@ -1,6 +1,14 @@
-# NAS Navigation · NAS 导航
+![NAS 导航 · 个人收藏与家庭服务入口](https://raw.githubusercontent.com/longyun001/longyun001/main/covers/nas.svg)
 
-NAS Navigation v4.1 是自托管的服务导航。默认生成内网个人页和静态访客首页，可用已有 Nginx 或 Docker 部署。
+**[本地预览](#本地快速预览)　·　[配置服务](#配置自己的服务)　·　[部署](#部署)　·　[HTTPS 登录](docs/HTTPS.md)　·　[下载版本](https://github.com/longyun001/nas/releases)**
+
+NAS Navigation 是一个自托管的服务导航页。你可以把常用应用放在同一页，为每个入口分别填写内外网地址，再选择哪些服务分享给家人。
+
+| 谁在使用 | 打开后看到什么 |
+| --- | --- |
+| 自己 | 在内网个人页搜索、收藏和整理服务，按网络切换地址 |
+| 访客 | 默认看到单独生成的静态访客首页 |
+| 家人 | 启用 v4.1 可选的 HTTPS 入口后，登录才能看到你选中的服务 |
 
 **v4.1 新增可选的 [HTTPS 登录与家庭服务页](docs/HTTPS.md)。** 原 HTTP 收藏地址可跳转到同端口 HTTPS 首页。访客只看到登录入口，登录后可打开你逐项选择的服务。应用自身的账号和权限仍然生效。现有 v4 用户可以继续使用原配置，远程入口默认关闭。
 
@@ -107,3 +115,7 @@ node scripts/check-public.mjs
 测试覆盖旧配置迁移、双地址、分组整理、导入冲突、CSP 哈希、访客页面、固定检测、远程服务选择和登录配置。请在使用虚构示例配置的干净副本中运行测试。
 
 发布与隐私边界见 [隐私说明](docs/PRIVACY.md)。上游代码和许可证链接见 [参考记录](UPSTREAM.md)。
+
+---
+
+[← Longyun 的作品集](https://github.com/longyun001)　·　[小金店](https://github.com/longyun001/xiaojindian)　·　[家庭保险核对](https://github.com/longyun001/family-insurance-review)
