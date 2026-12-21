@@ -4,6 +4,10 @@
 
 NAS Navigation 是一个自托管的服务导航页。你可以把常用应用放在同一页，为每个入口分别填写内外网地址，再选择哪些服务分享给家人。
 
+| 服务总览 | 整理分组 | 添加服务 |
+| :---: | :---: | :---: |
+| [![服务总览](screenshots/1.png)](screenshots/1.png) | [![整理分组](screenshots/2.png)](screenshots/2.png) | [![添加服务](screenshots/3.png)](screenshots/3.png) |
+
 | 谁在使用 | 打开后看到什么 |
 | --- | --- |
 | 自己 | 在内网个人页搜索、收藏和整理服务，按网络切换地址 |
